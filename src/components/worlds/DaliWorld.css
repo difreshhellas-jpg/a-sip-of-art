@@ -1,0 +1,95 @@
+.dali-world {
+  position: relative;
+  background: var(--dali-brown-deep);
+}
+
+.dali-world__stage {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--museum-black);
+}
+
+.dali-world__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.dali-world__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 12, 10, 0.55) 0%, rgba(14, 12, 10, 0.15) 30%, rgba(14, 12, 10, 0.05) 55%);
+  pointer-events: none;
+}
+
+.dali-world__micro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dali-world__melt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.dali-world__intro {
+  position: relative;
+  z-index: 3;
+  padding-top: clamp(4rem, 16vh, 10rem);
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dali-world__eyebrow {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dali-teal);
+  margin: 0 0 0.5rem;
+}
+
+.dali-world__title {
+  font-family: var(--font-dali);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  color: var(--dali-cream);
+  margin: 0;
+}
+
+.dali-world__tagline {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  color: var(--museum-plaster);
+  margin: 0.75rem 0 0;
+}
+
+.dali-world__carousel {
+  position: relative;
+  padding: 3rem 0 4.5rem;
+  background: linear-gradient(180deg, var(--museum-black) 0%, var(--dali-brown-deep) 100%);
+}
+
+@media (max-width: 640px) {
+  .dali-world__intro {
+    padding-top: clamp(3rem, 12vh, 6rem);
+  }
+}

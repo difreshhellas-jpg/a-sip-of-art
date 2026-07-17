@@ -1,0 +1,33 @@
+.lang-toggle {
+  position: fixed;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+  background: rgba(14, 12, 10, 0.5);
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s var(--ease-museum);
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  border-color: var(--museum-gold-leaf);
+}
+
+.lang-toggle span.is-active {
+  color: var(--museum-gold-leaf);
+  font-weight: 600;
+}
+
+.lang-toggle__sep {
+  opacity: 0.5;
+}

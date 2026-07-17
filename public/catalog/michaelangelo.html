@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michaelangelo — The Art of Chocolat | Full Catalog</title>
+  <meta name="description" content="The complete Michaelangelo drinking-chocolate collection — cold and hot preparations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #120907;
+      --gold: #d8b66e;
+      --gold-soft: #efd69b;
+      --cream: #f4ead4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .back-link {
+      position: fixed;
+      top: 1.25rem;
+      left: 1.25rem;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold-soft);
+      background: rgba(18, 9, 7, 0.8);
+      border: 1px solid rgba(217, 181, 103, 0.5);
+      backdrop-filter: blur(6px);
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .back-link:hover, .back-link:focus-visible { color: var(--cream); border-color: var(--gold-soft); }
+
+    .catalog-shell {
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(167, 112, 47, 0.15), transparent 31%),
+        radial-gradient(circle at 15% 72%, rgba(99, 47, 18, 0.2), transparent 29%),
+        linear-gradient(135deg, #120907 0%, #251008 50%, #100706 100%);
+    }
+
+    .catalog-page {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      isolation: isolate;
+    }
+    .catalog-page::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      z-index: -1;
+      border: 1px solid rgba(217, 181, 103, 0.36);
+      pointer-events: none;
+    }
+    .catalog-page::after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      z-index: -1;
+      border: 1px solid rgba(217, 181, 103, 0.12);
+      pointer-events: none;
+    }
+
+    .cover-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(127, 72, 26, 0.32), transparent 29%),
+        radial-gradient(circle at 50% 50%, rgba(231, 189, 101, 0.07), transparent 48%),
+        linear-gradient(145deg, #100605, #261009 50%, #0d0504);
+    }
+    .cover-page::before, .flavors-page::before { border-color: rgba(225, 190, 113, 0.46); }
+
+    .cover-content {
+      width: min(100%, 760px);
+      text-align: center;
+      animation: rise-in 1.2s ease both;
+    }
+
+    .cover-flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .cover-flourish::before, .cover-flourish::after {
+      content: "";
+      width: clamp(70px, 13vw, 140px);
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .cover-flourish::after { background: linear-gradient(to left, transparent, var(--gold)); }
+
+    .logo-frame {
+      width: min(74vw, 420px);
+      aspect-ratio: 1;
+      margin: 0 auto 2rem;
+      border-radius: 999px;
+      padding: 10px;
+      background: linear-gradient(135deg, rgba(241, 207, 131, 0.9), rgba(119, 68, 24, 0.55), rgba(238, 200, 114, 0.85));
+      box-shadow: 0 0 0 1px rgba(255, 231, 169, 0.5), 0 25px 70px rgba(0, 0, 0, 0.55);
+    }
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #251208;
+    }
+
+    .eyebrow {
+      font-family: "Libre Franklin", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 0.68rem;
+      color: var(--gold-soft);
+      margin: 0;
+    }
+
+    .cover-title {
+      margin: 1.15rem auto 0;
+      max-width: 680px;
+      font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.075em;
+      line-height: 1.25;
+    }
+
+    .cover-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.8rem;
+      color: var(--gold);
+    }
+    .cover-rule::before, .cover-rule::after {
+      content: "";
+      width: 72px;
+      height: 1px;
+      background: rgba(217, 181, 103, 0.74);
+    }
+
+    .flavors-page {
+      padding: 4.75rem clamp(1.5rem, 6vw, 6.25rem) 3.5rem;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(141, 88, 30, 0.22), transparent 26%),
+        linear-gradient(155deg, #160907, #24100b 55%, #140806);
+    }
+
+    .flavors-inner { width: min(100%, 1160px); margin: 0 auto; }
+
+    .page-kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      color: var(--gold);
+    }
+    .page-kicker .line { width: 44px; height: 1px; background: var(--gold); }
+
+    .flavor-title {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .flavor-intro {
+      max-width: 600px;
+      margin: 1rem 0 3.25rem;
+      color: #ddc69b;
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .category { margin-top: 3.5rem; animation: rise-in 0.9s ease both; }
+    .category:nth-of-type(2) { animation-delay: 0.12s; }
+
+    .category-heading {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .category-number {
+      color: var(--gold);
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+    }
+
+    .category-name-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      min-width: 0;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid rgba(216, 182, 110, 0.6);
+    }
+
+    .category-name {
+      margin: 0;
+      color: var(--gold-soft);
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .category-translation {
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 0.68rem;
+      color: #b99660;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subcategories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 4vw, 4.5rem);
+    }
+
+    .subcategory {
+      position: relative;
+      padding: 1.55rem 1.4rem 1.45rem;
+      border: 1px solid rgba(222, 187, 108, 0.17);
+      background: linear-gradient(145deg, rgba(97, 49, 18, 0.19), rgba(16, 7, 5, 0.15));
+    }
+    .subcategory::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 1.4rem;
+      right: 1.4rem;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #d8b66e, transparent);
+    }
+
+    .subcategory-title {
+      margin: 0 0 1.2rem;
+      color: #f0d997;
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    .subcategory-list { list-style: none; margin: 0; padding: 0; }
+
+    .subcategory-list li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: baseline;
+      padding: 0.42rem 0;
+      color: #f2e6cb;
+      line-height: 1.45;
+    }
+    .subcategory-list li::before { content: "•"; color: #c79a4b; font-size: 0.8rem; }
+
+    .footer-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 4rem;
+      color: #ac8750;
+      font-family: "Libre Franklin", sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .footer-mark::before, .footer-mark::after {
+      content: "";
+      height: 1px;
+      width: 60px;
+      background: rgba(216, 182, 110, 0.5);
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      .catalog-page::before { inset: 10px; }
+      .catalog-page::after { inset: 16px; }
+      .flavors-page { padding-top: 3.5rem; }
+      .subcategories { grid-template-columns: 1fr; }
+      .category-name-wrap { flex-wrap: wrap; gap: 0.35rem 0.8rem; }
+      .category-name { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="/#michaelangelo">← Back to the museum</a>
+  <div class="catalog-shell">
+    <main aria-label="Michaelangelo chocolate drink catalog">
+      <section class="catalog-page cover-page">
+        <div class="cover-content">
+          <div class="cover-flourish" aria-hidden="true"></div>
+          <div class="logo-frame">
+            <img src="/catalog/michaelangelo-logo.jpg" alt="Michaelangelo — The Art of Chocolat" />
+          </div>
+          <p class="eyebrow">The Art of Chocolat</p>
+          <h1 class="cover-title">The Full Collection</h1>
+          <div class="cover-rule" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="catalog-page flavors-page">
+        <div class="flavors-inner">
+          <div class="page-kicker">
+            <span class="line" aria-hidden="true"></span>
+            <p class="eyebrow">Drinking Chocolate</p>
+          </div>
+          <h2 class="flavor-title">The Flavour Collection</h2>
+          <p class="flavor-intro">
+            Every cup is poured from the same deep cocoa base, then taken somewhere else entirely —
+            cold over ice, or hot and molten. Sculptural, rich, and never cloying.
+          </p>
+
+          <section class="category">
+            <div class="category-heading">
+              <span class="category-number">01</span>
+              <div class="category-name-wrap">
+                <h3 class="category-name">Ρόφημα Ζεστό</h3>
+                <span class="category-translation">Hot Preparations</span>
+              </div>
+            </div>
+            <div class="subcategories">
+              <article class="subcategory">
+                <h4 class="subcategory-title">Σοκολάτα</h4>
+                <ul class="subcategory-list">
+                  <li>Απλή</li>
+                  <li>Φράουλα</li>
+                  <li>Φουντούκι (gianduja)</li>
+                  <li>Μπανάνα</li>
+                  <li>Πορτοκάλι-Κανέλα</li>
+                  <li>Καραμέλα</li>
+                  <li>Καραμέλα με αλάτι Ιμαλαΐων</li>
+                  <li>Πράσινο Μήλο</li>
+                  <li>Καρύδα</li>
+                  <li>Φρούτα του Δάσους</li>
+                  <li>Ρόδι</li>
+                  <li>Πραλίνα Φουντούκι (bueno)</li>
+                  <li>Φράουλα – Βανίλια (Lila)</li>
+                  <li>Μπισκότο (τύπου oreo)</li>
+                  <li>Panettone</li>
+                  <li>Stevia</li>
+                  <li>Ginger-Κανέλλα</li>
+                  <li>Μεξικάνικη Chilly — Peperoncino Piccante</li>
+                  <li>Bitter 44%</li>
+                  <li>Bitter 54%</li>
+                  <li>Bitter Brownies</li>
+                </ul>
+              </article>
+              <article class="subcategory">
+                <h4 class="subcategory-title">Λευκή</h4>
+                <ul class="subcategory-list">
+                  <li>Λευκή (βουτύρου)</li>
+                  <li>Μαστίχα</li>
+                  <li>Τριαντάφυλλο</li>
+                  <li>Φιστίκι Αιγίνης</li>
+                  <li>Λεμόνι</li>
+                  <li>Καρύδα</li>
+                  <li>Ροδάκινο</li>
+                  <li>Φράουλα</li>
+                  <li>Φουντούκι</li>
+                  <li>Μπισκότο (τύπου oreo)</li>
+                  <li>Cheesecake</li>
+                  <li>Ruby</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="category">
+            <div class="category-heading">
+              <span class="category-number">02</span>
+              <div class="category-name-wrap">
+                <h3 class="category-name">Ρόφημα Κρύο</h3>
+                <span class="category-translation">Cold Preparations</span>
+              </div>
+            </div>
+            <div class="subcategories">
+              <article class="subcategory">
+                <h4 class="subcategory-title">Fredda Σοκολάτα</h4>
+                <ul class="subcategory-list">
+                  <li>Φράουλα</li>
+                  <li>Μπανάνα</li>
+                  <li>Καρύδα</li>
+                  <li>Καραμέλα</li>
+                  <li>Φουντούκι</li>
+                  <li>Φρούτα του Δάσους</li>
+                  <li>Κρύο ρόφημα Tunisino</li>
+                </ul>
+              </article>
+              <article class="subcategory">
+                <h4 class="subcategory-title">Fredda Λευκή</h4>
+                <ul class="subcategory-list">
+                  <li>Φιστίκι</li>
+                  <li>Φράουλα</li>
+                  <li>Μπανάνα-Oreo</li>
+                  <li>Μάνγκο</li>
+                  <li>Cherry</li>
+                  <li>Ροδάκινο</li>
+                  <li>Καρύδα</li>
+                  <li>Πραλίνα – Φουντούκι (bueno)</li>
+                  <li>Φρούτα του Δάσους – Brownie</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <footer class="footer-mark"><span>A Sip of Art · Michaelangelo</span></footer>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

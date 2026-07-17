@@ -1,0 +1,328 @@
+.opening {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.opening__stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--museum-black);
+}
+
+/* --- cinematic intro video (on total black), zooms in to reveal the hero -- */
+
+.opening__intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--museum-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 45%;
+  transform: scale(1);
+  opacity: 1;
+  will-change: transform, opacity;
+  transition:
+    transform 1.3s cubic-bezier(0.6, 0, 0.4, 1),
+    opacity 1.3s ease-in;
+}
+
+/* "Zoom in to showcase the hero": push forward and dissolve. */
+.opening__intro[data-out='true'] {
+  transform: scale(1.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening__intro[data-reduced='true'] {
+  transition: opacity 0.4s ease;
+}
+
+.opening__intro[data-reduced='true'][data-out='true'] {
+  transform: scale(1);
+}
+
+.opening__intro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.opening__skip {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  border: 1px solid rgba(139, 162, 180, 0.35);
+  border-radius: 3px;
+  background: rgba(14, 12, 10, 0.4);
+  transition: color 0.3s var(--ease-museum), border-color 0.3s var(--ease-museum);
+}
+
+.opening__skip:hover,
+.opening__skip:focus-visible {
+  color: var(--museum-plaster);
+  border-color: var(--museum-gold-leaf);
+}
+
+/* --- settled video background (mouse-crossfaded) ------------------------ */
+
+.hero-video {
+  position: absolute;
+  inset: -2%;
+  z-index: 12;
+  pointer-events: none;
+  /* opacity/visibility are React-driven inline (via `active`); this animates the fade. */
+  transition: opacity 1.2s ease;
+}
+
+.hero-video__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.33;
+}
+
+.hero-video__layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Crop any framing/borders baked into the source clips (the Michaelangelo loop has
+     an ornate gold frame) by zooming past the edges. */
+  transform: scale(1.35);
+}
+
+.hero-video__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(14, 12, 10, 0.15) 0%, rgba(14, 12, 10, 0.55) 70%),
+    linear-gradient(180deg, rgba(14, 12, 10, 0.4) 0%, rgba(14, 12, 10, 0.2) 45%, rgba(14, 12, 10, 0.6) 100%);
+}
+
+/* --- hero ---------------------------------------------------------------- */
+
+.opening__hero {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.opening__title-text {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  font-size: var(--fs-hero);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--museum-plaster);
+  margin: 0;
+}
+
+.opening__subtitle {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  color: var(--ink-secondary);
+  margin: 1rem 0 0;
+  /* opacity/transform are React-driven inline; these animate the reveal. */
+  transition:
+    opacity 0.7s var(--ease-museum) 0.8s,
+    transform 0.7s var(--ease-museum) 0.8s;
+}
+
+.opening__frames {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.opening__frames .world-frame {
+  /* opacity/transform + per-frame transition-delay are React-driven inline. */
+  transition:
+    opacity 0.7s var(--ease-museum),
+    transform 0.7s var(--ease-museum);
+}
+
+/* --- world frames ---------------------------------------------------------- */
+
+.world-frame {
+  width: clamp(160px, 21vw, 250px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.world-frame__clip {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 300 / 380;
+  overflow: hidden;
+}
+
+.world-frame__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.world-frame__muse-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--muse-anchor, 50% 35%);
+  display: block;
+  transition: transform 0.6s var(--ease-museum);
+}
+
+.world-frame:hover .world-frame__muse-img {
+  transform: scale(1.05);
+}
+
+.world-frame__caption {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.world-frame__caption h3 {
+  font-size: var(--fs-h3);
+  margin: 0 0 0.5rem;
+  color: var(--museum-plaster);
+}
+
+.world-frame__cta {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-body);
+  color: var(--museum-gold-leaf);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease-museum);
+  padding-bottom: 1px;
+}
+
+.world-frame__cta:hover,
+.world-frame__cta:focus-visible {
+  border-color: var(--museum-gold-leaf);
+}
+
+/* Dalí — organic warped clip (no outline) + liquid-warp filter on interaction */
+.world-frame--dali .world-frame__clip {
+  border-radius: 46% 54% 50% 50% / 55% 52% 48% 45%;
+}
+
+.world-frame--dali:hover .world-frame__media {
+  filter: url(#dali-liquid-warp);
+}
+
+/* Teacasso — angular cut-corner clip that rearranges on interaction */
+.world-frame--teacasso .world-frame__clip {
+  clip-path: polygon(
+    13.3% 2.6%,
+    86.7% 2.6%,
+    96.7% 10.5%,
+    96.7% 89.5%,
+    86.7% 97.4%,
+    13.3% 97.4%,
+    3.3% 89.5%,
+    3.3% 10.5%
+  );
+  transition: clip-path 0.6s var(--ease-museum);
+}
+
+.world-frame--teacasso:hover .world-frame__clip,
+.world-frame--teacasso.world-frame--active .world-frame__clip {
+  clip-path: polygon(
+    3.3% 10.5%,
+    96.7% 2.6%,
+    96.7% 89.5%,
+    86.7% 97.4%,
+    13.3% 97.4%,
+    3.3% 89.5%,
+    13.3% 2.6%,
+    86.7% 10.5%
+  );
+}
+
+/* Michaelangelo — rectangular, ornate border + directional light sweep */
+.world-frame--michaelangelo .world-frame__clip {
+  border-radius: 2px;
+}
+
+.world-frame__light-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 42%, rgba(208, 159, 97, 0.4) 50%, transparent 58%);
+  background-size: 260% 260%;
+  background-position: -60% -60%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-museum);
+}
+
+.world-frame--michaelangelo:hover .world-frame__light-sweep,
+.world-frame--michaelangelo.world-frame--active .world-frame__light-sweep {
+  opacity: 1;
+  animation: world-frame-sweep 1.8s ease-in-out;
+}
+
+@keyframes world-frame-sweep {
+  from {
+    background-position: -60% -60%;
+  }
+  to {
+    background-position: 160% 160%;
+  }
+}
+
+@media (max-width: 640px) {
+  .opening__frames {
+    gap: 1.25rem;
+  }
+
+  .world-frame {
+    width: clamp(120px, 38vw, 180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-frame--dali:hover .world-frame__video,
+  .world-frame--dali.world-frame--active .world-frame__video {
+    filter: none;
+  }
+
+  .world-frame--michaelangelo:hover .world-frame__light-sweep,
+  .world-frame--michaelangelo.world-frame--active .world-frame__light-sweep {
+    animation: none;
+    opacity: 0;
+  }
+
+  .world-frame--teacasso:hover .world-frame__clip,
+  .world-frame--teacasso.world-frame--active .world-frame__clip {
+    clip-path: polygon(
+      13.3% 2.6%,
+      86.7% 2.6%,
+      96.7% 10.5%,
+      96.7% 89.5%,
+      86.7% 97.4%,
+      13.3% 97.4%,
+      3.3% 89.5%,
+      3.3% 10.5%
+    );
+  }
+}

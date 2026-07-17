@@ -1,0 +1,170 @@
+/* Auto-scrolling card marquee — hover anywhere to pause. Dalí only (§4.4). */
+.marquee {
+  --items: 5;
+  --carousel-duration: 44s;
+  --carousel-item-width: 280px;
+  --carousel-item-height: 460px;
+  --carousel-item-gap: 2rem;
+
+  position: relative;
+  width: min(96vw, 1500px);
+  height: var(--carousel-item-height);
+  margin: 0 auto;
+  overflow: clip;
+  /* fade out on the sides so cards enter/leave the room rather than snapping */
+  mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+}
+
+@media (width > 600px) {
+  .marquee {
+    --carousel-duration: 38s;
+  }
+}
+
+.marquee__card {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--carousel-item-gap));
+  width: var(--carousel-item-width);
+  height: var(--carousel-item-height);
+  display: grid;
+  grid-template-rows: 240px auto 1fr auto;
+  gap: 0.25rem;
+  padding-block-end: 1.15rem;
+  border: 1px solid rgba(217, 164, 79, 0.3);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(78, 34, 7, 0.55), rgba(14, 12, 10, 0.92));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+
+  will-change: transform;
+  animation-name: marquee-scroll;
+  animation-duration: var(--carousel-duration);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--carousel-duration) / var(--items) * var(--i) * -1);
+}
+
+/* Hover pauses the whole belt (the requested behaviour). */
+.marquee:hover .marquee__card {
+  animation-play-state: paused;
+}
+
+.marquee__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+
+.marquee__card > *:not(img) {
+  padding: 0 1.15rem;
+}
+
+.marquee__body {
+  grid-row: span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  font-size: 0.8rem;
+}
+
+.marquee__name {
+  font-family: var(--font-dali);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--museum-plaster);
+  padding-block: 0.75rem 0.25rem;
+  margin: 0;
+}
+
+.marquee__tagline {
+  font-family: var(--font-caption);
+  font-style: italic;
+  color: var(--dali-teal);
+  margin: 0 0 0.35rem;
+}
+
+.marquee__desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.marquee__cta {
+  place-self: start;
+  font-family: var(--font-caption);
+  font-style: italic;
+  text-decoration: none;
+  border: 1px solid var(--dali-teal);
+  color: var(--dali-teal);
+  border-radius: 3px;
+  padding: 0.3rem 0.65rem;
+  transition: background 150ms ease-in-out, color 150ms ease-in-out;
+}
+
+.marquee__cta:hover,
+.marquee__cta:focus-visible {
+  background: var(--dali-teal);
+  color: var(--museum-black);
+  outline: none;
+}
+
+/* "Coming Soon" — an unrevealed product slot, riding the same belt as the real cards. */
+.marquee__card--soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1.5px dashed rgba(0, 144, 176, 0.45);
+  background: rgba(0, 144, 176, 0.04);
+  box-shadow: none;
+}
+
+.marquee__card--soon > * {
+  padding: 0;
+}
+
+.marquee__soon-mark {
+  font-size: 1.75rem;
+  color: var(--dali-teal);
+  opacity: 0.8;
+}
+
+.marquee__soon-label {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--dali-teal);
+  margin: 0;
+}
+
+@keyframes marquee-scroll {
+  100% {
+    transform: translateX(
+      calc((var(--items) * (var(--carousel-item-width) + var(--carousel-item-gap))) * -1)
+    );
+  }
+}
+
+/* Reduced motion: stop the belt and let it scroll manually instead. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    height: auto;
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .marquee__track {
+    display: flex;
+    gap: var(--carousel-item-gap);
+  }
+
+  .marquee__card {
+    position: relative;
+    left: auto;
+    animation: none;
+    flex: 0 0 var(--carousel-item-width);
+  }
+}

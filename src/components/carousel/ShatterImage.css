@@ -1,0 +1,69 @@
+.shatter-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shatter-image__base,
+.shatter-image__shard {
+  position: absolute;
+  inset: 0;
+}
+
+.shatter-image__base img,
+.shatter-image__base video,
+.shatter-image__base .product-media-fallback,
+.shatter-image__shard img,
+.shatter-image__shard video,
+.shatter-image__shard .product-media-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shatter-image__shards {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* On hover/focus: base fades out, shards fly apart and reassemble. */
+.product-card:hover .shatter-image__base,
+.product-card:focus-within .shatter-image__base {
+  opacity: 0;
+}
+
+.product-card:hover .shatter-image__shards,
+.product-card:focus-within .shatter-image__shards {
+  opacity: 1;
+}
+
+.product-card:hover .shatter-image__shard,
+.product-card:focus-within .shatter-image__shard {
+  animation: shatter-piece 0.95s var(--ease-museum) var(--sd) both;
+}
+
+@keyframes shatter-piece {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate(var(--sx), var(--sy)) rotate(var(--sr));
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card:hover .shatter-image__base,
+  .product-card:focus-within .shatter-image__base {
+    opacity: 1;
+  }
+
+  .product-card:hover .shatter-image__shards,
+  .product-card:focus-within .shatter-image__shards {
+    opacity: 0;
+  }
+}

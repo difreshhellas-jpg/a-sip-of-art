@@ -1,0 +1,126 @@
+.pedestal-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 800px;
+}
+
+.pedestal-media__tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.7s var(--ease-museum);
+}
+
+.pedestal-media__tilt img,
+.pedestal-media__tilt video,
+.pedestal-media__tilt .product-media-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card:hover .pedestal-media__tilt,
+.product-card:focus-within .pedestal-media__tilt {
+  transform: rotateY(8deg) scale(1.02);
+}
+
+/* Soft radial spotlight above the pedestal. */
+.pedestal-media__spotlight {
+  position: absolute;
+  inset: -20% 0 auto 0;
+  height: 70%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(208, 159, 97, 0.35) 0%, transparent 70%);
+  opacity: 0.5;
+  transition: opacity 0.5s var(--ease-museum);
+}
+
+.product-card:hover .pedestal-media__spotlight,
+.product-card:focus-within .pedestal-media__spotlight {
+  opacity: 1;
+}
+
+/* Directional light-ray sweep. */
+.pedestal-media__rays {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(244, 239, 228, 0.35) 50%, transparent 60%);
+  background-size: 250% 250%;
+  background-position: -60% -60%;
+  opacity: 0;
+}
+
+.product-card:hover .pedestal-media__rays,
+.product-card:focus-within .pedestal-media__rays {
+  opacity: 1;
+  animation: pedestal-sweep 1.6s ease-in-out;
+}
+
+@keyframes pedestal-sweep {
+  from {
+    background-position: -60% -60%;
+  }
+  to {
+    background-position: 160% 160%;
+  }
+}
+
+/* Sparse golden particle burst. */
+.pedestal-media__sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pedestal-media__spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--michael-gold);
+  opacity: 0;
+}
+
+.product-card:hover .pedestal-media__spark,
+.product-card:focus-within .pedestal-media__spark {
+  animation: pedestal-spark 1.1s ease-out var(--delay);
+}
+
+@keyframes pedestal-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card:hover .pedestal-media__tilt,
+  .product-card:focus-within .pedestal-media__tilt {
+    transform: none;
+  }
+
+  .product-card:hover .pedestal-media__rays,
+  .product-card:focus-within .pedestal-media__rays,
+  .product-card:hover .pedestal-media__spark,
+  .product-card:focus-within .pedestal-media__spark {
+    animation: none;
+    opacity: 0;
+  }
+}

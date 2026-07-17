@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--museum-black);
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--museum-black);
+  color: var(--museum-plaster);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Keyboard focus is always visible — never suppressed */
+:focus-visible {
+  outline: 2px solid var(--museum-gold-leaf);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--museum-gold-leaf);
+  color: var(--museum-black);
+  font-weight: 600;
+  border-radius: 3px;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-museum);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* "See full catalog" — per-world treatment, never one generic button reused. */
+.world-catalog-link {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.6rem 1.4rem;
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-body);
+  text-decoration: none;
+  transition:
+    background 0.3s var(--ease-museum),
+    color 0.3s var(--ease-museum),
+    border-color 0.3s var(--ease-museum);
+}
+
+/* Teacasso — angular cut-corner, brass */
+.world-catalog-link--teacasso {
+  color: var(--teacasso-highlight);
+  border: 1px solid var(--teacasso-brass);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.world-catalog-link--teacasso:hover,
+.world-catalog-link--teacasso:focus-visible {
+  background: var(--teacasso-brass);
+  color: var(--teacasso-black);
+}
+
+/* Michaelangelo — ornate double gold rule */
+.world-catalog-link--michaelangelo {
+  color: var(--michael-gold);
+  border: 1px solid var(--michael-gold);
+  box-shadow: inset 0 0 0 3px rgba(208, 159, 97, 0.16);
+  letter-spacing: 0.04em;
+}
+
+.world-catalog-link--michaelangelo:hover,
+.world-catalog-link--michaelangelo:focus-visible {
+  background: var(--michael-gold);
+  color: var(--michael-black);
+}

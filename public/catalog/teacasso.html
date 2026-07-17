@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacasso — The Art of Tea | Full Catalog</title>
+  <meta name="description" content="The complete Teacasso tea collection — fruit infusions, herbal, black, green, white, oolong, Pu Erh, rooibos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #11100f;
+      --gold: #b89857;
+      --gold-soft: #d8c28d;
+      --cream: #f4eee1;
+      --muted: #c7bcaa;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      width: 100%;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .back-link {
+      position: fixed;
+      top: 1.25rem;
+      left: 1.25rem;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold-soft);
+      background: rgba(17, 16, 15, 0.8);
+      border: 1px solid rgba(184, 152, 87, 0.5);
+      backdrop-filter: blur(6px);
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .back-link:hover, .back-link:focus-visible { color: var(--cream); border-color: var(--gold-soft); }
+
+    .catalog-page {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 16%, rgba(184, 152, 87, 0.11), transparent 31%),
+        linear-gradient(135deg, #12110f 0%, #191713 55%, #0d0c0b 100%);
+    }
+
+    .catalog-page::before,
+    .catalog-page::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+    .catalog-page::before { inset: 18px; border: 1px solid rgba(184, 152, 87, 0.42); }
+    .catalog-page::after { inset: 28px; border: 1px solid rgba(244, 238, 225, 0.09); }
+
+    .cover-page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 760px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: rise-in 900ms ease-out both;
+    }
+
+    .logo-frame {
+      width: min(82vw, 430px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2.25rem;
+      padding: 8px;
+      border: 1px solid rgba(184, 152, 87, 0.58);
+      box-shadow: 0 0 0 10px rgba(184, 152, 87, 0.04), 0 18px 64px rgba(0, 0, 0, 0.34);
+    }
+    .logo-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+    .cover-line {
+      width: min(100%, 370px);
+      height: 1px;
+      margin: 1.1rem 0 1.35rem;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cover-title {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .flavor-page { padding: 6.25rem 1.5rem 6rem; }
+
+    .flavor-shell {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1120px);
+      margin: 0 auto;
+    }
+
+    .catalog-heading { text-align: center; margin-bottom: 4.2rem; }
+
+    .heading-eyebrow {
+      display: block;
+      width: 1px;
+      height: 44px;
+      margin: 0 auto 1.25rem;
+      background: var(--gold);
+    }
+
+    .catalog-heading h2 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+    }
+
+    .category { padding: 2.1rem 0 2.6rem; }
+    .category + .category { border-top: 1px solid rgba(184, 152, 87, 0.48); }
+
+    .category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .category-title-wrap::before,
+    .category-title-wrap::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(184, 152, 87, 0.8));
+    }
+    .category-title-wrap::after { background: linear-gradient(90deg, rgba(184, 152, 87, 0.8), transparent); }
+
+    .category-title-wrap h3 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      white-space: nowrap;
+      color: var(--gold-soft);
+    }
+
+    .brew-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      border: 1px solid rgba(184, 152, 87, 0.5);
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+    }
+
+    .tea-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem 2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tea-entry { border-bottom: 1px solid rgba(244, 238, 225, 0.1); }
+
+    .tea-trigger {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0.12rem 0.85rem 1rem;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+      text-align: left;
+      cursor: pointer;
+      letter-spacing: 0.022em;
+      line-height: 1.45;
+      transition: color 180ms ease;
+    }
+    .tea-trigger::before { content: "•"; position: absolute; left: 0; color: var(--gold); }
+    .tea-trigger:hover, .tea-trigger[aria-expanded="true"] { color: var(--gold-soft); }
+    .tea-trigger:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 4px; }
+
+    .tea-name { font-family: "Playfair Display", serif; font-size: 1.18rem; font-weight: 500; }
+
+    .tea-icon {
+      flex: 0 0 auto;
+      width: 14px;
+      height: 14px;
+      border-right: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      transform: rotate(45deg) translate(-2px, -2px);
+      transition: transform 220ms ease;
+    }
+    .tea-trigger[aria-expanded="true"] .tea-icon { transform: rotate(225deg) translate(-2px, -2px); }
+
+    .tea-description {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 240ms ease;
+    }
+    .tea-description-inner { min-height: 0; overflow: hidden; }
+    .tea-description p {
+      margin: 0;
+      padding: 0 2rem 1rem 1rem;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .tea-entry.is-open .tea-description { grid-template-rows: 1fr; }
+    .tea-entry.is-open .tea-description p { opacity: 1; transform: translateY(0); transition-delay: 60ms; }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      .cover-page { padding: 3rem 1rem; }
+      .flavor-page { padding: 4.25rem 1rem; }
+      .catalog-page::before { inset: 10px; }
+      .catalog-page::after { inset: 18px; }
+      .tea-list { grid-template-columns: 1fr; gap: 0; }
+      .category { padding: 1.8rem 0 2.15rem; }
+      .category-title-wrap { gap: 0.6rem; }
+      .category-title-wrap h3 { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="/#teacasso">← Back to the museum</a>
+  <main>
+    <section class="catalog-page cover-page">
+      <div class="cover-content">
+        <div class="logo-frame">
+          <img src="/catalog/teacasso-logo.jpg" alt="Teacasso — The Art of Tea" />
+        </div>
+        <div class="cover-line" aria-hidden="true"></div>
+        <h1 class="cover-title">The Full Collection</h1>
+      </div>
+    </section>
+
+    <section class="catalog-page flavor-page">
+      <div class="flavor-shell">
+        <header class="catalog-heading">
+          <span class="heading-eyebrow" aria-hidden="true"></span>
+          <h2>Κατάλογος Γεύσεων</h2>
+        </header>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Φρουτώδη — Fruit Infusions</h3><span class="brew-time">🕑 6’–10’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Matcha Ice Cream</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μήλο, Χουρμάς, Πράσινο τσάι, τσιπς καρύδας, Αμύγδαλο, άρωμα, ποπ κορν φαγόπυρου, γιαπωνέζικη matcha. Υπέροχο άρωμα πραλίνας.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Mango Maracuja</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μήλο, Ιβίσκος, ανανάς, ηλίανθοι, παπάγια, mango, άρωμα, ροδοπέταλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Strong Cranberry</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Cranberry, Μήλο, Σταφίδες και Ιβίσκος δημιουργούν το απόλυτο ρόφημα, με έντονο άρωμα και γεύση!!!</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Blood Orange loves Mint</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Σαγκουίνι, Μέντα, Μήλο και Πορτοκάλι σ’έναν υπέροχο φρουτώδη συνδυασμό! Θα το λατρέψετε!!!</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Mojito Dream</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Ένα ρόφημα που συνδυάζει υπέροχα: Ανανά, Μάνγκο, Παπάγια και μήλο, με δροσιστική Μέντα, Lemongrass και Ροδοπέταλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Wild Cherry</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Συνδυασμός από Μήλο, Ιβίσκο, Πορτοκάλι, Τριαντάφυλλο και με έντονη γεύση από Αγριοκέρασο. Λατρεμένη γεύση.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Peach Apricot</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Έντονη γεύση από Ροδάκινο, Βερύκοκο, Μήλο, Ιβίσκο, Πορτοκάλι, Τριαντάφυλλο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Angel’s Kiss</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Εξαιρετικός συνδυασμός με Μήλο, Ιβίσκο, Σταγόνες Μαρέγκας, Σταφίδες, Πορτοκάλι, Τριαντάφυλλο, Κάρδαμο, Γαρύφαλλο και Κανέλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Aloe Vera</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Όλες οι ιδιότητες της Αλόης, το φυτό της αθανασίας, σε συνδυασμό με Φράουλα, Μήλο, Βατόμουρο και Lemongrass.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Red Berries</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Εξαιρετικός συνδυασμός με Elderberries, Ιβίσκο, Σταφίδες, Βατόμουρο, Ροδοπέταλα και Μύρτιλο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Caipirinha</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Εκπληκτικό μείγμα από Μήλο, Κυνόροδο, Lemongrass, Ιβίσκο, Λεμόνι και Γλυκόριζα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Coctail Tea Βασιλικός gin</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μήλο, Ιβίσκος, Ananas, Βασιλικός, juniper berries, cornflowers, safflowers, gin flavor.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Ginger Μανταρίνι</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μήλο, Αχλάδι, Πορτοκάλι, guava, Βερύκοκο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Γρεναδίνη</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μήλο, Ρόδι, Ιβίσκος, Πορτοκάλι, Παντζάρι, Λεμόνι, Ρόδι, Παιώνια, Άρωμα.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Βότανα — Herbal · Mate · Blooming</h3><span class="brew-time">🕑 6’–8’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Matcha Moringa Bio</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μείγμα βοτάνων με Matcha, Moringa, Μήλο, φύλλα βατόμουρου, τσουκνίδας, φασκόμηλου, Lemongrass, Μάνγκο, Χαμομήλι και άνθη αραβοσίτου.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Herbalicius</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μείγμα βοτάνων με φύλλα από Σμέουρο, Πλαντάγον, Φράουλα, Δυόσμο, Βατόμουρο, Μάραθο, Μελισσόχορτο, με κομμάτια από Μήλο, Αγριοτριαντάφυλλο, Γλυκάνισο και άνθη από Σαμπούκο, Ήλιο, Παιωνία και Φλώμο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Wine Spices Premium</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μείγμα μπαχαρικών και φρούτων για ζεστό κρασί με Μήλο, Πορτοκάλι, Κανέλα, Αστεροειδή γλυκάνισο, Γαρύφαλλο, Γλυκοπίπερο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Moringa Bio</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Φύλλα Moringa βιολογικής καλλιέργειας.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Yerba Mate Organic</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Mate τσάι Λατινικής Αμερικής. Περιέχει καφεΐνη, πλούσιο σε αντιοξειδωτικά.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Yerba Mate Lemon</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Mate τσάι με Λεμονόχορτο. Περιέχει καφεΐνη, πλούσιο σε αντιοξειδωτικά.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Χαμομήλι</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Άνθη χαμομηλιού. Χαλαρωτικό βότανο χωρίς καφεΐνη. Απόλαυση για μικρούς και μεγάλους.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Χαμό-μηλο Herbal Infusion</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Εξαιρετικός συνδυασμός του Χαμομηλιού με Μήλο, Κανέλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Τσάι του βουνού Mediterraneo organic</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Τσάι του βουνού, Πορτοκάλι, Λεμονόχορτο, Φύλλα Τσουκνίδας, άνθη Lime και Χαμομηλιού, Καλέντουλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Royal Star Blooming tea</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μπάλα Άσπρου Τσαγιού με Άνθη Κατιφέ.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Alpinist</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Τσάι του Βουνού, γλυκάνισος, Πορτοκάλι, lemongrass, ευκάλυπτος, moringa, λεμόνι, Δυόσμος, φύλλα Βατόμουρου, Goji Berry, άνθη Αμάραντου και καλαμποκιού.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Λουίζα Φύλλο</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Λουίζα φύλλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Detox Tea Bio</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μήλο, Ιβίσκος, Φύλλα σμέουρου, Συκάλυπτος, lemongrass, πορτοκάλι, grapefruit άρωμα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Diet Tea</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαραθόσπορος, χαμομήλι, πορτοκάλι, Μήλο, κανέλα, Ginger, Τίλιο, τσουκνίδα, φύλλα αγριοφράουλας, άνθη πορτοκαλιάς, Γαρύφαλλο.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Μαύρο Τσάι — Black Tea</h3><span class="brew-time">🕑 3’–4’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Μαύρη Ορχιδέα</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι Keemun, Άνθη Παιωνίας, Άνθη Καλαμποκιού, Ορχιδέα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Oh! My Gold</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι, ξύσματα σοκολάτας με επικάλυψη βρώσιμου χρυσού, Φράουλα, Pu’Erh τσάι, Ηλίανθος.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">English Breakfast</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Ένα κλασικό μείγμα Μαύρων τσαγιών από Ινδονησία και Κεϋλάνη. Έχει έντονη γεύση και αναζωογονητική επίδραση στον οργανισμό. Κλασικό πρωινό ρόφημα που το απολαμβάνετε σκέτο ή με την προσθήκη γάλακτος.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Τροπική Μαγεία</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με Βατόμουρο, Καρύδα, Ροδοπέταλα, Βανίλια. Ένας τέλειος συνδυασμός αρωμάτων και γεύσεων. Θα σας συναρπάσει.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Massala India</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με Κάσσια, Ginger, Γαρύφαλο, Κάρδαμο, Πιπέρια. Έντονη γεύση με άρωμα Ανατολής.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Σοκολάτα-Κεράσι</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με κομμάτια Σοκολάτας Γάλακτος, Κεράσι, Τριαντάφυλλο. Γεύση που ξαφνιάζει και ενθουσιάζει μικρούς και μεγάλους.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Νύχτες της Ανατολής</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Ο συνδυασμός μαύρου και πράσινου τσαγιού με Άνθη Ήλιου, Γιασεμί, Τριαντάφυλλο, δημιουργεί ένα δυνατό ρόφημα με έντονο άρωμα λουλουδιών.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sweet Caramel</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με κομμάτια Καραμέλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Magic Moon</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με Πορτοκάλι, Κανέλα, Σταγόνες Μαρέγκας, Γαρύφαλλο, Τριαντάφυλλο, Κάρδαμο και Σταφίδες.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Βιεννέζικες Νύχτες</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με Σοκολάτα, Καρύδι, Πορτοκάλι, Κάσσια, Γαρύφαλλο και Τριαντάφυλλο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Earl Gray — Περγαμόντο</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι με φυσικό άρωμα Περγαμόντο. Κλασική γεύση που ενθουσιάζει τους γνώστες.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Darjeeling SilverHill</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι Ινδίας TGFOP1 του κήπου Silver Hill.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Assam TGFOP1 Monipur</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάι Ινδίας των φυτειών Monipur. Χάλκινο αφέψημα με δυνατή, πλούσια και πικάντικη γεύση.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Lapsang Souchong — Καπνιστό</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Το θρυλικό καπνιστό Μαύρο τσάι Κίνας. Τα φύλλα του παίρνουν αυτή τη μοναδική γεύση από το κάψιμο των πεύκων. Σκούρο αφέψημα με δυνατή και καπνιστή γεύση.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Forest Fruit</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Μαύρο τσάϊ, Σαμπούκος, Βατόμουρο, φύλλα και κομμάτια σμέουρου, άρωμα φράουλας.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Πράσινο Τσάι — Green Tea</h3><span class="brew-time">🕑 2’–3’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Aloe Vera Royal Green</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι sencha, Χουρμάς, Ανανάς, Βατόμουρο, σπόροι ροδιού, άνθη καλαμποκιού και ήλιου, άρωμα, Aloe Vera.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Mangobelle</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι sencha, άνθη καλαμποκιού, άνθη κίτρινου κατιφέ, δαμάσκηνο Mirabelle.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Ανθισμένη Ροδιά</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι, ολόκληρα άνθη και σπόροι ροδιάς, ροδοπέταλα, άρωμα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Spirulina — Aloe</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι, Aloe Vera, Μήλο, spirulina algae, ολόκληρες μαργαρίτες.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Green Violet</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο και Άσπρο τσάι, άνθη Μολόχας, Πορτοκάλι, Σύκο, Φράουλα, Βιολέτα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Chun Mee</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι Κίνας χωρίς ζύμωση που διατηρεί όλα τα οργανοληπτικά του συστατικά.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Organic BIO</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι Βιολογικής καλλιέργειας.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Gunpowder RQT</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι Κίνας με μοναδικό τύλιγμα για να κρατάει το τσάι φρέσκο και το άρωμα έντονο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Bancha BIO</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι Βιολογικής καλλιέργειας.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Jasmine Tea</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με Γιασεμί, άνθη. Η προσθήκη αυτή έχει μοναδική επίδραση στη γεύση του.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Morocco Mint</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με Μέντα. Πίνεται ιδιαίτερα στις Αραβικές χώρες.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Άγρια Φρούτα</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο Τσάι Κίνας με Βατόμουρο, Φράουλα, Άνθη Ήλιου, Τριαντάφυλλο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Earl Gray</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο Τσάι Κίνας με φυσικό άρωμα Περγαμόντο.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Ανανάς-Ginger</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με Ανανά, Ginger, Λεμονόχορτο, Μέντα, Πιπέρια.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Λεμόνι</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με κομμάτια Λεμονιού και Lemongrass.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Massala Oriental</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με κομμάτια φρούτων και μπαχαρικών όπως: Βερύκοκο, Κανέλα, Κάσσια, Ροζ Πιπέρια, Γαρύφαλλο, Ginger.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Βατόμουρο-Ρόδι</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με Βατόμουρο, Ρόδι, Μάνγκο, Μήλο, Άνθη Ήλιου και Τριαντάφυλλου.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Sencha Ροδάκινο</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο τσάι με κομμάτια Ροδάκινο, Άνθη Ήλιου.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">9 Θησαυροί της Κίνας</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Συνδυασμός από Πράσινο, σπάνιο Κίτρινο, Oolong και Άσπρο τσάι με Φράουλα, Ανανά και Άνθη Ήλιου.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Matcha BIO</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Τσάι Ιαπωνίας σε μορφή πούδρας Βιολογικής καλλιέργειας.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Green Mastic Tea</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο Τσάι, Ανανάς, Πορτοκάλι, Ροδοπέταλα, έλαιο μαστίχας Χίου.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Slim Tea</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Πράσινο Τσάϊ, πορτοκάλι, αμάραντο, φράουλα άρωμα.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Λευκό Τσάι — White Tea</h3><span class="brew-time">🕑 4’–7’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Pai Mu Tan — Λευκή Παιωνία</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Λευκό τσάι Κίνας. Ανοιχτόχρωμο αφέψημα με απαλή γεύση.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Oolong ή Μπλε Τσάι</h3><span class="brew-time">🕑 2’–3’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Oolong Πορτοκάλι</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Oolong τσάι με άνθη Πορτοκαλιάς.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Pu Erh</h3><span class="brew-time">🕑 4’–5’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Pu Erh Κίνας</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Τσάι Pu Erh της επαρχίας Yunnan.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Rooibos</h3><span class="brew-time">🕑 5’–8’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Latte Macchiato</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Τσάι Rooibos, ολόκληροι σπόροι καφέ, κόκκοι κακάο και γιαουρτιού.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Καραμέλα</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Τσάι Rooibos με κύβους καραμέλας.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Ιπποφαές-Βανίλια</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι με Ιπποφαές, Άνθη Ήλιου και Βανίλια.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Μάνγκο-Παπάγια</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι με Μάνγκο, Παπάγια, Ανανά, Βατόμουρο, Σταφίδες, Ροδοπέταλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Η Μηλόπιτα της Γιαγιάς</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι με Μήλο, Κανέλα, Σταφίδες, Κάσσια, Ροδοπέταλα, Καραμέλα.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Πορτοκάλι-Κανέλα</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι με Πορτοκάλι, Κάσσια, Αμύγδαλο, Βανίλια, Κεράσι.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Ρόδι-Βατόμουρο</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι με Ρόδι, Βατόμουρο, Μάνγκο, Μήλο, Άνθη ήλιου και Τριανταφυλλιάς.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Natural</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι φυσικό, χωρίς προσμίξεις και χωρίς καφεΐνη.</p></div></div></li>
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Rooibos Moringa-Orange</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Rooibos τσάι με φύλλα Moringa. Συνδυασμός με Πορτοκάλι, Παπάγια, Λεμονόχορτο, Καλέντουλα και Τσουκνίδα.</p></div></div></li>
+          </ul>
+        </section>
+
+        <section class="category">
+          <div class="category-title-wrap"><h3>Veggi — Τσάι Λαχανικών Βιολογικό</h3><span class="brew-time">🕑 5’–8’</span></div>
+          <ul class="tea-list">
+            <li class="tea-entry"><button class="tea-trigger" type="button" aria-expanded="false"><span class="tea-name">Veggi Miracle Organic</span><i class="tea-icon" aria-hidden="true"></i></button><div class="tea-description"><div class="tea-description-inner"><p>Συνδυασμός με Καρότο, Κόλιανδρο, Κουρκουμά, Ginger, Μήλο και Καρύδα. Βιολογικής καλλιέργειας.</p></div></div></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".tea-trigger").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var entry = button.closest(".tea-entry");
+        var isOpen = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!isOpen));
+        entry.classList.toggle("is-open", !isOpen);
+      });
+    });
+  </script>
+</body>
+</html>

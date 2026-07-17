@@ -1,0 +1,107 @@
+.michael-world {
+  position: relative;
+  background: var(--michael-black);
+}
+
+.michael-world__stage {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--michael-black);
+}
+
+.michael-world__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.michael-world__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(11, 7, 2, 0.35) 0%, rgba(11, 7, 2, 0) 40%, rgba(11, 7, 2, 0.55) 100%);
+  pointer-events: none;
+}
+
+.michael-world__micro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.michael-world__carve {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 -3px 0 var(--michael-gold);
+  pointer-events: none;
+}
+
+.michael-world__intro {
+  position: relative;
+  z-index: 4;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-top: clamp(5rem, 20vh, 12rem);
+  text-align: center;
+}
+
+.michael-world__eyebrow {
+  font-family: var(--font-michael);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--michael-gold);
+  margin: 0 0 0.9rem;
+}
+
+.michael-world__title {
+  font-family: var(--font-michael);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  letter-spacing: 0.04em;
+  color: var(--michael-ivory);
+  margin: 0;
+}
+
+.michael-world__tagline {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  color: var(--museum-plaster);
+  margin: 1rem 0 0;
+}
+
+.michael-world__carousel {
+  position: relative;
+  padding: 4.5rem 0 5.5rem;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Michaelangelo cards read as sculptures lit on pedestals. */
+.product-carousel--michaelangelo .product-card {
+  border-color: rgba(208, 159, 97, 0.35);
+  background: linear-gradient(180deg, rgba(43, 26, 11, 0.6), rgba(11, 7, 2, 0.75));
+}
+
+.product-carousel--michaelangelo .product-card__media {
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 640px) {
+  .michael-world__intro {
+    padding-top: clamp(4rem, 16vh, 7rem);
+  }
+}

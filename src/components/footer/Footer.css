@@ -1,0 +1,222 @@
+.footer {
+  position: relative;
+  padding: clamp(3rem, 8vh, 6rem) clamp(1rem, 5vw, 4rem) clamp(2rem, 5vh, 3rem);
+  background:
+    linear-gradient(180deg, #14100b 0%, #0b0906 100%);
+  overflow: hidden;
+}
+
+.footer__texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Brass placard — built from CSS gradients, not a stock image. */
+.footer__plaque {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 4px;
+  background:
+    linear-gradient(150deg, rgba(201, 162, 75, 0.16), rgba(140, 120, 80, 0.06) 45%, rgba(201, 162, 75, 0.12));
+  border: 1px solid rgba(201, 162, 75, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(241, 231, 217, 0.14),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5),
+    0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.2);
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 360px;
+}
+
+.footer__mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+.footer__mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer__name {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  font-size: var(--fs-h3);
+  color: var(--museum-plaster);
+  margin: 0;
+}
+
+.footer__motto {
+  font-family: var(--font-caption);
+  font-style: italic;
+  color: var(--museum-gold-leaf);
+  margin: 0.15rem 0 0;
+  font-size: var(--fs-caption);
+}
+
+/* Newsletter */
+.footer__newsletter {
+  min-width: min(360px, 100%);
+  flex: 1;
+  max-width: 420px;
+}
+
+.footer__field-label {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--museum-plaster);
+  margin-bottom: 0.5rem;
+}
+
+.footer__field-label span {
+  color: var(--museum-gold-leaf);
+}
+
+.footer__field-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer__input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  background: rgba(11, 9, 6, 0.6);
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  border-radius: 3px;
+  color: var(--museum-plaster);
+  font: inherit;
+  font-size: var(--fs-body);
+}
+
+.footer__input::placeholder {
+  color: rgba(88, 119, 141, 0.7);
+}
+
+.footer__input:disabled {
+  opacity: 0.5;
+}
+
+.footer__input[aria-invalid='true'] {
+  border-color: #c96a4a;
+}
+
+.footer__submit {
+  min-height: 44px;
+  padding: 0 1.15rem;
+  background: var(--museum-gold-leaf);
+  color: var(--museum-black);
+  border-radius: 3px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.25s var(--ease-museum);
+}
+
+.footer__submit:hover:not(:disabled),
+.footer__submit:focus-visible:not(:disabled) {
+  background: var(--museum-plaster);
+}
+
+.footer__submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.footer__field-error {
+  margin: 0.5rem 0 0;
+  font-size: var(--fs-caption);
+  color: #e2917a;
+}
+
+.footer__field-status {
+  margin: 0.4rem 0 0;
+  min-height: 1.1em;
+  font-size: var(--fs-caption);
+  color: var(--museum-gold-leaf);
+}
+
+/* Columns */
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.footer__col-title {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--museum-gold-leaf);
+  margin: 0 0 0.75rem;
+}
+
+.footer__address {
+  font-style: normal;
+  font-size: var(--fs-caption);
+  line-height: 1.9;
+  color: var(--ink-secondary);
+}
+
+.footer__address a:hover,
+.footer__social a:hover,
+.footer__rooms a:hover,
+.footer__address a:focus-visible,
+.footer__social a:focus-visible,
+.footer__rooms a:focus-visible {
+  color: var(--museum-plaster);
+}
+
+.footer__social,
+.footer__rooms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+.footer__copyright {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(201, 162, 75, 0.2);
+  text-align: center;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 720px) {
+  .footer__cols {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

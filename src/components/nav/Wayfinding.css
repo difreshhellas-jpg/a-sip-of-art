@@ -1,0 +1,159 @@
+.wayfinding {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.75rem, 2vw, 2rem);
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s var(--ease-museum);
+}
+
+.wayfinding[data-visible='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wayfinding__mark {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+}
+
+.wayfinding__mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wayfinding__rooms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.wayfinding__room {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
+}
+
+/* §5.1 hover preview — the room's muse fades in to the left of the nav. */
+.wayfinding__preview {
+  position: absolute;
+  right: calc(100% + 0.9rem);
+  top: 50%;
+  width: 84px;
+  height: 108px;
+  transform: translateY(-50%) scale(0.9);
+  transform-origin: right center;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease-museum),
+    transform 0.3s var(--ease-museum);
+}
+
+.wayfinding__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wayfinding__room:hover .wayfinding__preview,
+.wayfinding__room:focus-visible .wayfinding__preview {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.wayfinding__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(241, 231, 217, 0.65);
+  background: rgba(241, 231, 217, 0.15);
+  transition:
+    background 0.4s var(--ease-museum),
+    border-color 0.4s var(--ease-museum),
+    box-shadow 0.4s var(--ease-museum),
+    transform 0.4s var(--ease-museum);
+}
+
+.wayfinding__room:hover .wayfinding__dot,
+.wayfinding__room:focus-visible .wayfinding__dot {
+  border-color: var(--museum-plaster);
+  background: rgba(241, 231, 217, 0.4);
+}
+
+.wayfinding__room[data-active='true'] .wayfinding__dot {
+  background: var(--museum-gold-leaf);
+  border-color: var(--museum-gold-leaf);
+  box-shadow: 0 0 10px 2px rgba(201, 162, 75, 0.65);
+  transform: scale(1.6);
+}
+
+.wayfinding__label {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.25s var(--ease-museum),
+    transform 0.25s var(--ease-museum),
+    color 0.4s var(--ease-museum);
+}
+
+.wayfinding__room[data-active='true'] .wayfinding__label {
+  color: var(--museum-plaster);
+}
+
+.wayfinding__room:hover .wayfinding__label,
+.wayfinding__room:focus-visible .wayfinding__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+  .wayfinding {
+    top: auto;
+    bottom: 1rem;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: column;
+  }
+
+  .wayfinding__rooms {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .wayfinding__label {
+    display: none;
+  }
+
+  .wayfinding__preview {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wayfinding__preview {
+    transition: none;
+  }
+}

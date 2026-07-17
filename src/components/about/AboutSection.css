@@ -1,0 +1,238 @@
+.about {
+  position: relative;
+  padding: clamp(4rem, 12vh, 9rem) clamp(1rem, 5vw, 4rem);
+  background: linear-gradient(180deg, var(--michael-black) 0%, var(--museum-black) 100%);
+  overflow: hidden;
+}
+
+/* §5.1 mouse-driven muse backdrop */
+.about__bg {
+  position: absolute;
+  inset: -4% -4% -4% -4%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about__bg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(0.2) brightness(0.6);
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 78%);
+}
+
+.about__intro {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto clamp(3rem, 7vh, 5rem);
+  text-align: center;
+}
+
+.about__eyebrow {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--museum-gold-leaf);
+  margin: 0 0 0.75rem;
+}
+
+.about__title {
+  font-family: var(--font-hero);
+  font-weight: 900;
+  font-size: var(--fs-h1);
+  color: var(--museum-plaster);
+  margin: 0;
+}
+
+.about__lead {
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  margin: 1.25rem 0 0;
+}
+
+.about__lead em {
+  font-family: var(--font-caption);
+  color: var(--museum-plaster);
+}
+
+.about__gallery {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about__muse-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 75, 0.25);
+  background: var(--museum-black);
+}
+
+.about__muse-art {
+  position: absolute;
+  inset: 0;
+}
+
+.about__muse-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about__muse-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Dalí — coffee-colored particle field that dissipates as the muse resolves. */
+.about__particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dali-gold);
+  opacity: 0.7;
+}
+
+/* Teacasso — fragmenting shard veil. */
+.about__muse-overlay--teacasso {
+  background:
+    linear-gradient(135deg, transparent 46%, var(--teacasso-black) 47%, var(--teacasso-black) 53%, transparent 54%),
+    linear-gradient(60deg, transparent 60%, var(--teacasso-charcoal) 61%, var(--teacasso-charcoal) 66%, transparent 67%);
+}
+
+/* Michaelangelo — marble-to-chocolate dissolve. */
+.about__muse-overlay--michaelangelo {
+  background: linear-gradient(180deg, var(--michael-chocolate-deep) 0%, transparent 55%);
+}
+
+.about__muse-caption {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.about__muse-caption h3 {
+  font-size: var(--fs-h3);
+  margin: 0 0 0.35rem;
+  color: var(--museum-plaster);
+}
+
+.about__muse--dali .about__muse-caption h3 {
+  font-family: var(--font-dali);
+}
+.about__muse--teacasso .about__muse-caption h3 {
+  font-family: var(--font-teacasso);
+  text-transform: uppercase;
+  font-size: var(--fs-body);
+  letter-spacing: 0.04em;
+}
+.about__muse--michaelangelo .about__muse-caption h3 {
+  font-family: var(--font-michael);
+}
+
+.about__muse-caption p {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-body);
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .about__gallery {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+}
+
+/* Closing beat — three master marks hung as a gallery wall (§4.7). */
+.about__logos {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: clamp(4rem, 9vh, 7rem) auto 0;
+  text-align: center;
+}
+
+.about__logos-lead {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-h3);
+  color: var(--museum-gold-leaf);
+  margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+}
+
+.about__logos-wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.about__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.about__logo-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(0.6rem, 1.5vw, 1rem);
+  background: linear-gradient(160deg, #171310, #0c0a08);
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  box-shadow:
+    inset 0 0 0 4px rgba(201, 162, 75, 0.08),
+    0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.about__logo-frame::after {
+  /* picture-light glow, as if each mark is spotlit on the wall */
+  content: '';
+  position: absolute;
+  inset: -30% 10% auto 10%;
+  height: 40%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201, 162, 75, 0.25), transparent 70%);
+  pointer-events: none;
+}
+
+.about__logo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about__logo-plate {
+  font-family: var(--font-caption);
+  font-style: italic;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 720px) {
+  .about__logos-wall {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,54 @@
+:root {
+  /* Shared spine */
+  --museum-black: #0e0c0a;
+  --museum-plaster: #f1e7d9;
+  --museum-gold-leaf: #c9a24b;
+  --museum-slate-blue: #58778d;
+  /* Lightened slate for body/caption reading text — the sampled #58778D lands at
+     ~4.2:1 on near-black, just under the 4.5:1 AA floor; this passes for small text
+     while keeping the same museum-caption character. Decorative fills/dividers/dots
+     keep the original --museum-slate-blue. */
+  --ink-secondary: #8ba2b4;
+
+  /* Dalí Coffee — Surrealism */
+  --dali-gold: #d9a44f;
+  --dali-brown-deep: #4e2207;
+  --dali-cream: #efe3cb;
+  --dali-teal: #0090b0;
+  --dali-teal-deep: #003c50;
+
+  /* Teacasso — Cubism, staged brutalist-dystopian */
+  --teacasso-black: #0a0908;
+  --teacasso-charcoal: #24211c;
+  --teacasso-taupe: #7b7360;
+  --teacasso-highlight: #b1a792;
+  --teacasso-brass: #8c7850;
+
+  /* Michaelangelo — Renaissance */
+  --michael-black: #0b0702;
+  --michael-chocolate-deep: #2b1a0b;
+  --michael-chocolate-mid: #5b3219;
+  --michael-gold: #d09f61;
+  --michael-oxblood: #6d1815;
+  --michael-ivory: #f4efe4;
+
+  /* Typography */
+  --font-body: 'Fraunces', ui-serif, serif;
+  --font-hero: 'Fraunces', ui-serif, serif;
+  --font-caption: 'Instrument Serif', ui-serif, serif;
+  --font-dali: 'Bodoni Moda', ui-serif, serif;
+  --font-teacasso: 'Archivo Black', ui-sans-serif, sans-serif;
+  --font-michael: 'Cinzel', ui-serif, serif;
+
+  /* Fluid type scale */
+  --fs-caption: clamp(0.75rem, 0.71rem + 0.2vw, 0.9rem);
+  --fs-body: clamp(1rem, 0.94rem + 0.28vw, 1.15rem);
+  --fs-h3: clamp(1.3rem, 1.1rem + 0.85vw, 1.85rem);
+  --fs-h2: clamp(1.85rem, 1.4rem + 1.9vw, 2.9rem);
+  --fs-h1: clamp(2.6rem, 1.7rem + 3.8vw, 4.75rem);
+  --fs-hero: clamp(3.25rem, 1.6rem + 7vw, 8.5rem);
+
+  /* Motion timing */
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+  --scrub-lag: 1;
+}
