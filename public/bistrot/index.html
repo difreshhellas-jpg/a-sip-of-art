@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Bistrot Creperie | Menu</title>
+<meta name="description" content="Ο πλήρης κατάλογος του Bistrot Creperie — κρέπες, βάφλες, burger, sandwiches και ροφήματα.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <img src="logo.png" alt="Bistrot Creperie" class="loader-logo">
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Gold corner frame (decorative, fixed) -->
+<div class="frame-corner tl" aria-hidden="true"></div>
+<div class="frame-corner tr" aria-hidden="true"></div>
+<div class="frame-corner bl" aria-hidden="true"></div>
+<div class="frame-corner br" aria-hidden="true"></div>
+
+<button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language / Αλλαγή γλώσσας">
+  <span class="lang-opt" data-lang="el">ΕΛ</span>
+  <span class="lang-sep">/</span>
+  <span class="lang-opt" data-lang="en">EN</span>
+</button>
+
+<header class="site-header">
+  <img src="logo.png" alt="Bistrot Creperie" class="header-logo">
+</header>
+
+<nav class="cat-nav" id="catNav">
+  <div class="cat-nav-scroll">
+    <a href="#almires-krepes" class="cat-link" data-en="Savory Crepes">Αλμυρές Κρέπες</a>
+    <a href="#glykes-krepes" class="cat-link" data-en="Sweet Crepes">Γλυκές Κρέπες</a>
+    <a href="#vafles" class="cat-link" data-en="Waffles">Βάφλες</a>
+    <a href="#burger" class="cat-link" data-en="Burgers">Burger</a>
+    <a href="#zymarika" class="cat-link" data-en="Pasta">Ζυμαρικά</a>
+    <a href="#salates" class="cat-link" data-en="Salads">Σαλάτες</a>
+    <a href="#club" class="cat-link" data-en="Club Sandwich">Club Sandwich</a>
+    <a href="#tost" class="cat-link" data-en="Toast">Τοστ</a>
+    <a href="#extras" class="cat-link" data-en="Sides">Ντόνατς / Μερίδες</a>
+    <a href="#pagoto" class="cat-link" data-en="Ice Cream">Παγωτό</a>
+    <a href="#sos" class="cat-link" data-en="Sauces">Σως</a>
+    <a href="#rofimata" class="cat-link" data-en="Beverages">Ροφήματα</a>
+    <a href="#tsai" class="cat-link" data-en="Iced Tea">Παγωμένο Τσάι</a>
+    <a href="#anapsyktika" class="cat-link" data-en="Soft Drinks">Αναψυκτικά</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <p class="hero-kicker" data-en="Welcome to">Καλώς ήρθατε στο</p>
+    <h1 class="hero-title">Bistrot Creperie</h1>
+    <p class="hero-sub" data-en="Our Full Menu">Ο πλήρης μας κατάλογος</p>
+  </section>
+
+  <!-- ΑΛΜΥΡΕΣ ΚΡΕΠΕΣ -->
+  <section class="category" id="almires-krepes">
+    <h2 class="cat-title" data-en="Savory Crepes">Αλμυρές Κρέπες</h2>
+    <div class="ornament">✦</div>
+
+    <div class="build-your-own">
+      <h3 class="byo-title" data-en="Build Your Own!">Φτιάξε την δική σου!</h3>
+      <div class="item">
+        <span class="item-name" data-en="Base">Βάση</span>
+        <span class="item-price">3€</span>
+      </div>
+      <p class="byo-note" data-en="Extra ingredients (+€1 each): cheese, ham, bacon, turkey, egg, tomato, mushrooms, air-dried salami, corn, lettuce, olives, onion, feta cheese<sup>*</sup>, cream cheese">Επιπλέον υλικά (+1€ έκαστο): τυρί, ζαμπόν, μπέικον, γαλοπούλα, αυγό, ντομάτα, μανιτάρια, σαλάμι αέρος, καλαμπόκι, μαρούλι, ελιές, κρεμμύδι, τυρί φέτα<sup>*</sup>, τυρί κρέμα</p>
+      <div class="item">
+        <span class="item-name" data-en="Country sausage / Frankfurter sausage / Chicken">Λουκάνικο χωριάτικο / Λουκάνικο φρανκφούρτης / Κοτόπουλο</span>
+        <span class="item-price">1,5€</span>
+      </div>
+      <div class="item">
+        <span class="item-name" data-en="Beef or chicken patty">Μπιφτέκι μοσχαρίσιο / κοτόπουλο</span>
+        <span class="item-price">2,5€</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΓΛΥΚΕΣ ΚΡΕΠΕΣ -->
+  <section class="category" id="glykes-krepes">
+    <h2 class="cat-title" data-en="Sweet Crepes">Γλυκές Κρέπες</h2>
+    <div class="ornament">✦</div>
+
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name" data-en="Bistrot Giant Crepe">Κρέπα Bistrot Γίγας</span>
+        <span class="item-price">15€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, patty, sausage, bacon, ham, tomato, pepper, mayonnaise">τυρί, μπιφτέκι, λουκάνικο, μπέικον, ζαμπόν, ντομάτα, πιπεριά, μαγιονέζα</p>
+    </div>
+
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name" data-en="Carbonara Crepe">Κρέπα Καρμπονάρα</span>
+        <span class="item-price">7€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, bacon, mushrooms, cream">τυρί, μπέικον, μανιτάρια, κρέμα γάλακτος</p>
+    </div>
+
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name" data-en="BBQ Crepe">Κρέπα BBQ</span>
+        <span class="item-price">7,5€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, chicken, bacon, BBQ sauce">τυρί, κοτόπουλο, μπέικον, BBQ sauce</p>
+    </div>
+
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name" data-en="Village Crepe">Κρέπα Χωριάτικη</span>
+        <span class="item-price">8€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, tomato, onion, pepper, olives, feta<sup>*</sup>">τυρί, ντομάτα, κρεμμύδι, πιπεριά, ελιές, φέτα<sup>*</sup></p>
+    </div>
+
+    <div class="build-your-own">
+      <h3 class="byo-title" data-en="Build Your Own!">Φτιάξε την δική σου!</h3>
+      <div class="item">
+        <span class="item-name" data-en="Crepe base">Βάση κρέπα</span>
+        <span class="item-price">5€</span>
+      </div>
+      <div class="item">
+        <span class="item-name" data-en="Honey + Walnuts">Μέλι + Καρύδια</span>
+        <span class="item-price">7€</span>
+      </div>
+      <div class="item">
+        <span class="item-name" data-en="Crêpe Suzette">Κρεπ Σουζέτ</span>
+        <span class="item-price">7€</span>
+      </div>
+      <p class="byo-note" data-en="<strong>Pralines:</strong> chocolate / white chocolate / Bueno / strawberry — +€1"><strong>Πραλίνες:</strong> σοκολάτα / λευκή σοκολάτα / Bueno / φράουλα — +1€</p>
+      <p class="byo-note" data-en="<strong>Extra toppings</strong> (+€1 each): banana, coconut flakes, hazelnuts, walnuts, biscuits, almonds, Oreo, Smarties, Caprice, chocolate drizzle, jam (cherry/apricot/strawberry/peach), syrup (your choice)"><strong>Επιπλέον toppings</strong> (+1€ έκαστο): μπανάνα, νιφάδες καρύδας, φουντούκια, καρύδια, μπισκότα, αμύγδαλα, Oreo, Smarties, Caprice, δάκρυ σοκολάτας, μαρμελάδα (κεράσι/βερίκοκο/φράουλα/ροδάκινο), σιρόπι (της επιλογής σας)</p>
+      <div class="item">
+        <span class="item-name" data-en="Scoop of ice cream">Μπάλα παγωτό</span>
+        <span class="item-price">+2,50€</span>
+      </div>
+      <div class="item">
+        <span class="item-name" data-en="Syrup and whipped cream">Σιρόπι και σαντιγί</span>
+        <span class="item-price">+0,50€ έκαστο</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ΒΑΦΛΕΣ -->
+  <section class="category" id="vafles">
+    <h2 class="cat-title" data-en="Waffles">Βάφλες</h2>
+    <div class="ornament">✦</div>
+
+    <div class="build-your-own">
+      <h3 class="byo-title" data-en="Build Your Own!">Φτιάξε την δική σου!</h3>
+      <div class="item">
+        <span class="item-name" data-en="Base">Βάση</span>
+        <span class="item-price">5€</span>
+      </div>
+      <div class="item">
+        <span class="item-name" data-en="Pralines (chocolate / Bueno / strawberry / white)">Πραλίνες (σοκολάτα / Bueno / φράουλα / λευκή)</span>
+        <span class="item-price">1€</span>
+      </div>
+      <p class="byo-note" data-en="<strong>Extra toppings</strong> (+€1 each): nuts, syrups, chocolate truffles, Smarties, banana, biscuit"><strong>Επιπλέον toppings</strong> (+1€ έκαστο): ξηροί καρποί, σιρόπια, τρούφες σοκολάτας, Smarties, μπανάνα, μπισκότο</p>
+      <div class="item">
+        <span class="item-name" data-en="Scoop of ice cream">Μπάλα παγωτό</span>
+        <span class="item-price">+2,50€</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BURGER -->
+  <section class="category" id="burger">
+    <h2 class="cat-title" data-en="Burgers">Burger</h2>
+    <div class="ornament">✦</div>
+
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name">Beef Burger</span>
+        <span class="item-price">8€</span>
+      </div>
+      <p class="item-desc" data-en="beef patty, cheese, lettuce, tomato, ketchup">μοσχαρίσιο μπιφτέκι, τυρί, μαρούλι, ντομάτα, κέτσαπ</p>
+    </div>
+
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name">Chicken Burger</span>
+        <span class="item-price">8€</span>
+      </div>
+      <p class="item-desc" data-en="chicken patty, cheese, lettuce, tomato, mustard">μπιφτέκι κοτόπουλου, τυρί, μαρούλι, ντομάτα, μουστάρδα</p>
+    </div>
+
+    <div class="item">
+      <span class="item-name" data-en="Bun (base)">Ψωμάκι (βάση)</span>
+      <span class="item-price">2€</span>
+    </div>
+
+    <div class="byo-note" style="margin-top:14px;">
+      <strong data-en="Extra ingredients:">Έξτρα υλικά:</strong>
+      <div class="item"><span class="item-name" data-en="Tomato, pepper, corn, onion, olives, mushrooms">Ντομάτα, πιπεριά, καλαμπόκι, κρεμμύδι, ελιές, μανιτάρια</span><span class="item-price">+0,50€</span></div>
+      <div class="item"><span class="item-name" data-en="Cheese, ham, turkey, air-dried salami, bacon, egg, cream cheese, feta<sup>*</sup>">Τυρί, ζαμπόν, γαλοπούλα, σαλάμι αέρος, μπέικον, αυγό, τυρί κρέμα, φέτα<sup>*</sup></span><span class="item-price">+1€</span></div>
+      <div class="item"><span class="item-name" data-en="Country sausage, frankfurter sausage, chicken">Λουκάνικο χωριάτικο, λουκάνικο φρανκφούρτης, κοτόπουλο</span><span class="item-price">+1,50€</span></div>
+      <div class="item"><span class="item-name" data-en="Beef or chicken patty">Μοσχαρίσιο ή κοτόπουλο μπιφτέκι</span><span class="item-price">+2€</span></div>
+    </div>
+  </section>
+
+  <!-- ΖΥΜΑΡΙΚΑ -->
+  <section class="category" id="zymarika">
+    <h2 class="cat-title" data-en="Pasta">Ζυμαρικά</h2>
+    <div class="ornament">✦</div>
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name" data-en="Spaghetti Carbonara">Καρμπονάρα spaghetti</span>
+        <span class="item-price">7€</span>
+      </div>
+      <p class="item-desc" data-en="cream, bacon, mushrooms, kefalotyri cheese, cheese">κρέμα γάλακτος, μπέικον, μανιτάρια, κεφαλοτύρι, τυρί</p>
+    </div>
+  </section>
+
+  <!-- ΣΑΛΑΤΕΣ -->
+  <section class="category" id="salates">
+    <h2 class="cat-title" data-en="Salads">Σαλάτες</h2>
+    <div class="ornament">✦</div>
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name">Caesar</span>
+        <span class="item-price">7€</span>
+      </div>
+      <p class="item-desc" data-en="lettuce, tomato, corn, croutons, chicken, Caesar sauce">μαρούλι, ντομάτα, καλαμπόκι, κρουτόν, κοτόπουλο, Caesar sauce</p>
+    </div>
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name">Chef</span>
+        <span class="item-price">7€</span>
+      </div>
+      <p class="item-desc" data-en="lettuce, tomato, cucumber, ham, cheese, egg, sauce">μαρούλι, ντομάτα, αγγούρι, ζαμπόν, τυρί, αυγό, sauce</p>
+    </div>
+  </section>
+
+  <!-- CLUB SANDWICH -->
+  <section class="category" id="club">
+    <h2 class="cat-title">Club Sandwich</h2>
+    <div class="ornament">✦</div>
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name">Club Sandwich</span>
+        <span class="item-price">7€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, ham, bacon, tomato, lettuce, mayonnaise">τυρί, ζαμπόν, μπέικον, ντομάτα, μαρούλι, μαγιονέζα</p>
+    </div>
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name" data-en="Club Sandwich Turkey">Club Sandwich Γαλοπούλα</span>
+        <span class="item-price">7,5€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, turkey, bacon, tomato, lettuce, mayonnaise">τυρί, γαλοπούλα, μπέικον, ντομάτα, μαρούλι, μαγιονέζα</p>
+    </div>
+    <div class="item-block">
+      <div class="item">
+        <span class="item-name">Club Chicken</span>
+        <span class="item-price">8€</span>
+      </div>
+      <p class="item-desc" data-en="cheese, ham, chicken, tomato, lettuce, mayonnaise">τυρί, ζαμπόν, κοτόπουλο, ντομάτα, μαρούλι, μαγιονέζα</p>
+    </div>
+  </section>
+
+  <!-- ΤΟΣΤ -->
+  <section class="category" id="tost">
+    <h2 class="cat-title" data-en="Toast">Τοστ</h2>
+    <div class="ornament">✦</div>
+    <div class="item">
+      <span class="item-name" data-en="Cheese - Ham">Τυρί - Ζαμπόν</span>
+      <span class="item-price">3€</span>
+    </div>
+    <div class="item">
+      <span class="item-name" data-en="Cheese - Turkey">Τυρί - Γαλοπούλα</span>
+      <span class="item-price">3€</span>
+    </div>
+  </section>
+
+  <!-- ΝΤΟΝΑΤΣ / ΜΕΡΙΔΕΣ -->
+  <section class="category" id="extras">
+    <h2 class="cat-title" data-en="Sides">Ντόνατς / Μερίδες</h2>
+    <div class="ornament">✦</div>
+    <div class="item">
+      <span class="item-name" data-en="Chicken nuggets<sup>*</sup> with fries<sup>*</sup>">Κοτομπουκιές<sup>*</sup> με πατάτες<sup>*</sup></span>
+      <span class="item-price">7€</span>
+    </div>
+    <div class="item">
+      <span class="item-name" data-en="Fries<sup>*</sup>">Πατάτες<sup>*</sup> τηγανητές</span>
+      <span class="item-price">3,50€</span>
+    </div>
+    <div class="item">
+      <span class="item-name" data-en="Fries<sup>*</sup> with sauce">Πατάτες<sup>*</sup> τηγανητές με σως</span>
+      <span class="item-price">4€</span>
+    </div>
+  </section>
+
+  <!-- ΠΑΓΩΤΟ -->
+  <section class="category" id="pagoto">
+    <h2 class="cat-title" data-en="Ice Cream">Παγωτό</h2>
+    <div class="ornament">✦</div>
+    <p class="item-desc" style="margin-bottom:10px;" data-en="Flavors: Lila Pause, Stracciatella, Cookies, Bueno, Chocolate, Banoffee, Vanilla">Γεύσεις: Lila Pause, Stracciatella, Cookies, Bueno, Σοκολάτα, Banoffee, Βανίλια</p>
+    <div class="item">
+      <span class="item-name" data-en="Scoop">Μπάλα</span>
+      <span class="item-price">2,50€</span>
+    </div>
+  </section>
+
+  <!-- ΣΩΣ -->
+  <section class="category" id="sos">
+    <h2 class="cat-title" data-en="Sauces">Σως</h2>
+    <div class="ornament">✦</div>
+    <div class="item">
+      <span class="item-name" data-en="Ketchup, Mustard">Κέτσαπ, Μουστάρδα</span>
+      <span class="item-price">0,50€</span>
+    </div>
+    <div class="item">
+      <span class="item-name" data-en="Mayonnaise, Hungarian, Spicy Cheese, Cheese Salad, Garden, Russian, French, Caesar, BBQ, Mayo Mustard, Tabasco">Μαγιονέζα, Ουγγαρέζα, Τυροκαυτερή, Τυροσαλάτα, Κηπουρού, Ρώσικη, French, Caesar, BBQ, Mayo Mustard, Tabasco</span>
+      <span class="item-price">1€</span>
+    </div>
+  </section>
+
+  <!-- ΡΟΦΗΜΑΤΑ -->
+  <section class="category" id="rofimata">
+    <h2 class="cat-title" data-en="Beverages">Ροφήματα</h2>
+    <p class="cat-sub" data-en="Cold Beverages">Κρύα Ροφήματα</p>
+    <div class="ornament">✦</div>
+    <div class="item"><span class="item-name" data-en="Chocolate 300ml">Σοκολάτα 300ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name" data-en="White Chocolate 300ml">Λευκή σοκολάτα 300ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name">Bitter 300ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name" data-en="Milkshake (vanilla/chocolate/strawberry/banana) 300ml">Milkshake (βανίλια/σοκολάτα/φράουλα/μπανάνα) 300ml</span><span class="item-price">3,5€</span></div>
+    <div class="item"><span class="item-name" data-en="Biscuit Milkshake 300ml">Μπισκοτέλο 300ml</span><span class="item-price">3€</span></div>
+    <div class="item"><span class="item-name" data-en="Freddoccino 300ml">Φρεντοτσίνο 300ml</span><span class="item-price">3€</span></div>
+    <div class="item"><span class="item-name" data-en="Fresh Orange Juice 300ml">Φυσικός χυμός πορτοκάλι 300ml</span><span class="item-price">3€</span></div>
+  </section>
+
+  <!-- ΠΑΓΩΜΕΝΟ ΤΣΑΪ -->
+  <section class="category" id="tsai">
+    <h2 class="cat-title" data-en="Iced Tea">Παγωμένο Τσάι</h2>
+    <div class="ornament">✦</div>
+    <div class="item"><span class="item-name" data-en="Mint 300ml">Μέντα 300ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name" data-en="Forest Fruits 300ml">Φρούτα του δάσους 300ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name" data-en="Lemon 300ml">Λεμόνι 300ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name" data-en="Peach 300ml">Ροδάκινο 300ml</span><span class="item-price">2,5€</span></div>
+  </section>
+
+  <!-- ΑΝΑΨΥΚΤΙΚΑ -->
+  <section class="category" id="anapsyktika">
+    <h2 class="cat-title" data-en="Soft Drinks">Αναψυκτικά</h2>
+    <div class="ornament">✦</div>
+    <div class="item"><span class="item-name" data-en="Water 500ml">Νερό 500ml</span><span class="item-price">0,5€</span></div>
+    <div class="item"><span class="item-name" data-en="Water 1500ml">Νερό 1500ml</span><span class="item-price">1€</span></div>
+    <div class="item"><span class="item-name">Coca-Cola Zero 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name">Coca-Cola Light 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name">Coca-Cola Classic 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name">Fanta Blue 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name">Fanta Classic 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name" data-en="Soda 330ml">Σόδα 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name">Motion 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name">Sprite 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name" data-en="Lemonade 330ml">Λεμονάδα 330ml</span><span class="item-price">2€</span></div>
+    <div class="item"><span class="item-name" data-en="Alpha / Fix / Amstel / Heineken / Fix Non-Alcoholic 330ml">Άλφα / Φιξ / Άμστελ / Heineken / Φιξ άνευ 330ml</span><span class="item-price">2,5€</span></div>
+    <div class="item"><span class="item-name">Coca-Cola / Sprite / Fanta 500ml</span><span class="item-price">2,30€</span></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p class="footer-manager" data-en="Market Compliance Officer: Maria Karagianni">Αγορανομικός υπεύθυνος: Μαρία Καραγιάννη</p>
+  <h3 class="footer-heading" data-en="Important Information">Σημαντικές Πληροφορίες</h3>
+  <p data-en="All menu prices include statutory VAT.">Όλες οι τιμές του καταλόγου περιλαμβάνουν τον νόμιμο Φ.Π.Α.</p>
+  <p data-en="For information regarding product allergens, please ask our staff.">Για πληροφορίες σχετικά με τα αλλεργιογόνα των προϊόντων, παρακαλούμε απευθυνθείτε στο προσωπικό του καταστήματος.</p>
+  <p data-en="Feta cheese is a P.D.O. product.">Τυρί φέτα προϊόν Π.Ο.Π.</p>
+  <p data-en="Products marked with (<sup>*</sup>) are frozen.">Τα προϊόντα που φέρουν την ένδειξη (<sup>*</sup>) είναι κατεψυγμένα.</p>
+  <p data-en="The consumer is not obliged to pay if they do not receive the legal proof of purchase (retail receipt or invoice).">Ο καταναλωτής δεν έχει υποχρέωση να πληρώσει εάν δεν λάβει το νόμιμο παραστατικό στοιχείο (απόδειξη λιανικής πώλησης ή τιμολόγιο).</p>
+  <p data-en="Our salads contain olive oil / our fried items contain corn oil-sunflower oil.">Οι σαλάτες μας περιέχουν ελαιόλαδο / τα τηγανητά μας αραβοσιτέλαιο-ηλιέλαιο.</p>
+  <p data-en="The store is required to keep complaint forms available for customers in a dedicated box.">Το κατάστημα διαθέτει υποχρεωτικά φύλλα διαμαρτυρίας για τους πελάτες σε ειδική θήκη.</p>
+  <p class="footer-credit">designed by M.A.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

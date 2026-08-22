@@ -11,14 +11,31 @@
   height: var(--carousel-item-height);
   margin: 0 auto;
   overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
   /* fade out on the sides so cards enter/leave the room rather than snapping */
   mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+}
+
+.marquee--dragging {
+  cursor: grabbing;
+}
+
+.marquee--dragging .marquee__card {
+  animation-play-state: paused;
 }
 
 @media (width > 600px) {
   .marquee {
     --carousel-duration: 38s;
   }
+}
+
+/* Full-size layer matching .marquee exactly, so giving it a drag transform doesn't
+   change the containing block .marquee__card resolves its `left: 100%` against. */
+.marquee__track {
+  position: absolute;
+  inset: 0;
 }
 
 .marquee__card {
@@ -90,25 +107,6 @@
   line-height: 1.55;
 }
 
-.marquee__cta {
-  place-self: start;
-  font-family: var(--font-caption);
-  font-style: italic;
-  text-decoration: none;
-  border: 1px solid var(--dali-teal);
-  color: var(--dali-teal);
-  border-radius: 3px;
-  padding: 0.3rem 0.65rem;
-  transition: background 150ms ease-in-out, color 150ms ease-in-out;
-}
-
-.marquee__cta:hover,
-.marquee__cta:focus-visible {
-  background: var(--dali-teal);
-  color: var(--museum-black);
-  outline: none;
-}
-
 /* "Coming Soon" — an unrevealed product slot, riding the same belt as the real cards. */
 .marquee__card--soon {
   display: flex;
@@ -157,6 +155,7 @@
   }
 
   .marquee__track {
+    position: static;
     display: flex;
     gap: var(--carousel-item-gap);
   }

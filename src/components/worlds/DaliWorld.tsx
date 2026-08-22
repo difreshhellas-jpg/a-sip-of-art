@@ -124,11 +124,19 @@ export function DaliWorld() {
           <p className="dali-world__eyebrow">{t('dali.movement')}</p>
           <h2 className="dali-world__title">{def.name}</h2>
           <p className="dali-world__tagline">{t('dali.tagline')}</p>
+          <a
+            className="world-catalog-link world-catalog-link--dali"
+            href="/catalog/dali.html"
+            target="_blank"
+            rel="noopener"
+          >
+            {t('catalog.see')}
+          </a>
         </div>
       </div>
 
       <div className="dali-world__carousel">
-        <MarqueeCarousel products={daliProducts} photos={photos} onExplore={() => {}} comingSoon />
+        <MarqueeCarousel products={daliProducts} photos={photos} comingSoon />
       </div>
     </section>
   )

@@ -100,17 +100,6 @@
   flex: 1;
 }
 
-.product-card__cta {
-  align-self: flex-start;
-  margin-top: 0.5rem;
-  font-family: var(--font-caption);
-  font-style: italic;
-  font-size: var(--fs-body);
-  color: var(--museum-plaster);
-  border-bottom: 1px solid var(--museum-gold-leaf);
-  padding-bottom: 1px;
-}
-
 .product-carousel__controls {
   display: flex;
   justify-content: center;

@@ -155,7 +155,6 @@ export function MichaelangeloWorld() {
           hue={38}
           saturation={55}
           renderMedia={renderMedia}
-          onExplore={() => {}}
         />
       </div>
     </section>

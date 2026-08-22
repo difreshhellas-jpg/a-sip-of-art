@@ -103,6 +103,19 @@ button {
     border-color 0.3s var(--ease-museum);
 }
 
+/* Dalí — organic warped edge, teal */
+.world-catalog-link--dali {
+  color: var(--dali-teal);
+  border: 1px solid var(--dali-teal);
+  border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+}
+
+.world-catalog-link--dali:hover,
+.world-catalog-link--dali:focus-visible {
+  background: var(--dali-teal);
+  color: var(--museum-black);
+}
+
 /* Teacasso — angular cut-corner, brass */
 .world-catalog-link--teacasso {
   color: var(--teacasso-highlight);

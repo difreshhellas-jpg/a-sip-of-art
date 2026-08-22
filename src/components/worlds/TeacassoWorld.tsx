@@ -7,11 +7,13 @@ import { ProductCarousel } from '../carousel/ProductCarousel'
 import { ProductMediaFallback } from '../carousel/ProductMediaFallback'
 import { ShatterImage } from '../carousel/ShatterImage'
 import { GoldEyeIcon } from '../icons/GoldEyeIcon'
+import { TeacassoSummerSection } from './TeacassoSummerSection'
 import { useLang } from '../../i18n/LanguageContext'
 import worldBg from '../../assets/teacasso/world-background-wide.jpg'
 import peach from '../../assets/teacasso/product-peach.jpg'
 import lemon from '../../assets/teacasso/product-lemon.jpg'
 import mint from '../../assets/teacasso/product-mint.jpg'
+import wildberries from '../../assets/teacasso/product-wildberries.jpg'
 import angelsKiss from '../../assets/teacasso/product-angels-kiss.jpg'
 import strongCranberry from '../../assets/teacasso/product-strong-cranberry.jpg'
 import nineTreasures from '../../assets/teacasso/product-9-treasures-of-china.jpg'
@@ -28,6 +30,7 @@ const photos: Record<string, string> = {
   peach,
   lemon,
   mint,
+  wildberries,
   'angels-kiss': angelsKiss,
   'strong-cranberry': strongCranberry,
   'nine-treasures': nineTreasures,
@@ -42,6 +45,7 @@ const photoAlt: Record<string, string> = {
   peach: 'Peach iced tea',
   lemon: 'Lemon iced tea',
   mint: 'Mint iced tea',
+  wildberries: 'Wildberries iced tea',
   'angels-kiss': "Angel's Kiss hot tea",
   'strong-cranberry': 'Strong Cranberry hot tea',
   'nine-treasures': '9 Treasures of China loose-leaf tea packaging',
@@ -191,9 +195,10 @@ export function TeacassoWorld() {
           saturation={26}
           cardTilt={(i) => tilts[i % tilts.length]}
           renderMedia={renderMedia}
-          onExplore={() => {}}
         />
       </div>
+
+      <TeacassoSummerSection />
     </section>
   )
 }

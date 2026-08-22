@@ -18,7 +18,6 @@ interface ProductCarouselProps {
   hue: number
   saturation?: number
   renderMedia: (product: Product) => ReactNode
-  onExplore?: (product: Product) => void
   /** Fixed per-card rotation in degrees (Teacasso's tilted salon-wall arrangement, §4.5). */
   cardTilt?: (index: number) => number
 }
@@ -29,7 +28,6 @@ export function ProductCarousel({
   hue,
   saturation,
   renderMedia,
-  onExplore,
   cardTilt,
 }: ProductCarouselProps) {
   const { t, pd } = useLang()
@@ -124,7 +122,7 @@ export function ProductCarousel({
 
   return (
     <div className={`product-carousel product-carousel--${world}`} ref={sectionRef}>
-      <div className="product-carousel__viewport" ref={viewportRef}>
+      <div className="product-carousel__viewport" ref={viewportRef} data-lenis-prevent>
         <div className="product-carousel__track" ref={trackRef}>
           {products.map((product) => (
             <GlowCard key={product.id} hue={hue} saturation={saturation} className="product-card">
@@ -138,14 +136,6 @@ export function ProductCarousel({
                 )}
                 <h3 className="product-card__name">{product.name}</h3>
                 <p className="product-card__desc">{pd(product.id, product.description)}</p>
-                <button
-                  type="button"
-                  className="product-card__cta"
-                  onClick={() => onExplore?.(product)}
-                  aria-label={`${t('card.explore')} ${product.name}`}
-                >
-                  {t('card.explore')}
-                </button>
               </div>
             </GlowCard>
           ))}

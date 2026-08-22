@@ -21,12 +21,14 @@ const en = {
   'teacasso.eyebrow': 'Cubism · Brutalist Museum',
   'teacasso.tagline':
     'A museum of a dystopian future — where Neoclassical order meets Brutalist reality. This is not just tea. This is the art of inspiration.',
+  'teacasso.summer.eyebrow': 'Summer Collection',
+  'teacasso.summer.title': 'The Iced Tea Collection',
+  'teacasso.summer.lead':
+    'Four cold pours built for the heat — bright, chilled, and gone before you know it. Straight from the shatter of the gallery into a glass full of ice.',
   'michael.movement': 'Renaissance',
   'michael.tagline': 'Timeless. Sculptural. Luxurious.',
 
   'catalog.see': 'See full catalog',
-  'card.explore': 'Explore',
-  'card.exploreLower': 'explore',
   'temp.hot': 'Hot',
   'temp.cold': 'Cold',
 
@@ -100,12 +102,14 @@ const elStrings: Record<DictKey, string> = {
   'teacasso.eyebrow': 'Κυβισμός · Μπρουταλιστικό Μουσείο',
   'teacasso.tagline':
     'Ένα μουσείο ενός δυστοπικού μέλλοντος — όπου η νεοκλασική τάξη συναντά τη μπρουταλιστική πραγματικότητα. Αυτό δεν είναι απλώς τσάι. Είναι η τέχνη της έμπνευσης.',
+  'teacasso.summer.eyebrow': 'Καλοκαιρινή Συλλογή',
+  'teacasso.summer.title': 'Η Συλλογή Παγωμένου Τσαγιού',
+  'teacasso.summer.lead':
+    'Τέσσερα κρύα ροφήματα φτιαγμένα για τη ζέστη — φωτεινά, παγωμένα, και χάνονται πριν το καταλάβεις. Κατευθείαν από τα θραύσματα της γκαλερί σε ένα ποτήρι γεμάτο πάγο.',
   'michael.movement': 'Αναγέννηση',
   'michael.tagline': 'Διαχρονικό. Γλυπτικό. Πολυτελές.',
 
   'catalog.see': 'Δες όλο τον κατάλογο',
-  'card.explore': 'Εξερεύνησε',
-  'card.exploreLower': 'εξερεύνησε',
   'temp.hot': 'Ζεστό',
   'temp.cold': 'Κρύο',
 
@@ -173,6 +177,8 @@ const elProducts: Record<string, string> = {
   peach: 'Ένα κρύο ρόφημα με ώριμη γλύκα ροδάκινου — καθαρό, φωτεινό και ατελείωτα ξαναγεμιζόμενο.',
   lemon: 'Έντονο εσπεριδοειδές πάνω σε κρύο τσάι, ισορροπημένο για να δροσίζει αντί να ξινίζει. Καλοκαίρι σε ένα ποτήρι.',
   mint: 'Δροσερό, πράσινο και διακριτικά τονωτικό — το reset του ουρανίσκου ανάμεσα σε όλα τα άλλα.',
+  wildberries:
+    'Βαθύ χρώμα από φρούτα του δάσους πάνω σε πάγο — βατόμουρο και άγρια φράουλα, ξινά στην άκρη και γλυκά στο κέντρο.',
   'angels-kiss':
     'Μήλο και ιβίσκος με σταγόνες μαρέγκας, σταφίδες, πορτοκάλι, τριαντάφυλλο και ζεστά μπαχαρικά — κάρδαμο, γαρύφαλλο, κανέλα.',
   'strong-cranberry':

@@ -124,6 +124,13 @@ export const teacassoProducts: Product[] = [
     photoKey: 'mint',
   },
   {
+    id: 'wildberries',
+    name: 'Wildberries',
+    temp: 'cold',
+    description: 'Deep forest-berry colour over ice — blackberry and wild strawberry, tart at the edges and sweet at the centre.',
+    photoKey: 'wildberries',
+  },
+  {
     id: 'angels-kiss',
     name: "Angel's Kiss",
     temp: 'hot',
