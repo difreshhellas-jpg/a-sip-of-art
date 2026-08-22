@@ -8,6 +8,15 @@ import socket
 import sys
 from datetime import datetime, timedelta, timezone
 
+# This project lives under a Greek path (…/ΔΟΥΛΕΙΑ/…) and the Windows console
+# defaults to cp1252, which cannot encode it — printing the folder name would
+# otherwise crash the run. Force UTF-8 on our own streams.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ENV_PATH = os.path.join(SCRIPT_DIR, ".env")
 
@@ -54,7 +63,9 @@ def load_config():
     if missing:
         raise DeployError(f"Missing required keys in .env: {', '.join(missing)}")
 
-    local_dir = env.get("LOCAL_DIR", "dist")
+    # A present-but-empty LOCAL_DIR= must still mean "dist"; env.get's default only
+    # covers a missing key, and "" would resolve to the project root and upload sources.
+    local_dir = env.get("LOCAL_DIR") or "dist"
     if not os.path.isabs(local_dir):
         local_dir = os.path.join(SCRIPT_DIR, local_dir)
     local_dir = os.path.normpath(local_dir)
@@ -62,6 +73,11 @@ def load_config():
         raise DeployError(f"Local site folder not found: {local_dir}")
 
     remote_dir = "/" + env["FTP_REMOTE_DIR"].strip("/")
+    if remote_dir.strip("/").isdigit():
+        raise DeployError(
+            f"FTP_REMOTE_DIR is {env['FTP_REMOTE_DIR']!r} — that looks like a port number, "
+            "not a directory. It should be the web root, e.g. public_html."
+        )
 
     return {
         "host": env["FTP_HOST"],
@@ -134,13 +150,19 @@ def get_remote_info(ftp, remote_path):
     return size, mtime
 
 
-def needs_upload(local_path, remote_size, remote_mtime):
+def needs_upload(local_path, remote_size, remote_mtime, size_only=False):
     if remote_size is None:
         return True, "new"
 
     local_size = os.path.getsize(local_path)
     if local_size != remote_size:
         return True, "changed (size)"
+
+    if size_only:
+        # A rebuild rewrites every asset's mtime even when the bytes are identical,
+        # so the timestamp checks below would re-upload the whole site. Size-only
+        # trusts matching sizes and skips them.
+        return False, "up to date"
 
     if remote_mtime is None:
         return True, "changed (unknown remote time)"
@@ -152,7 +174,7 @@ def needs_upload(local_path, remote_size, remote_mtime):
     return False, "up to date"
 
 
-def scan(ftp, config):
+def scan(ftp, config, size_only=False):
     local_dir = config["local_dir"]
     remote_root = config["remote_dir"]
     to_upload = []
@@ -171,7 +193,7 @@ def scan(ftp, config):
             remote_path = remote_join(remote_root, rel_path)
 
             remote_size, remote_mtime = get_remote_info(ftp, remote_path)
-            upload, reason = needs_upload(local_path, remote_size, remote_mtime)
+            upload, reason = needs_upload(local_path, remote_size, remote_mtime, size_only)
             if upload:
                 to_upload.append(
                     {
@@ -268,6 +290,11 @@ def main():
         action="store_true",
         help="Show what would be uploaded without connecting to upload anything.",
     )
+    parser.add_argument(
+        "--size-only",
+        action="store_true",
+        help="Only upload files that are new or whose size differs, ignoring timestamps.",
+    )
     args = parser.parse_args()
 
     try:
@@ -283,7 +310,7 @@ def main():
         sys.exit(1)
 
     try:
-        to_upload = scan(ftp, config)
+        to_upload = scan(ftp, config, size_only=args.size_only)
     except ftplib.all_errors as e:
         print(f"Error: lost connection while comparing files: {e}", file=sys.stderr)
         ftp.close()
